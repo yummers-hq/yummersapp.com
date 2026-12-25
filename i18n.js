@@ -12,17 +12,14 @@
         brandHome: "ទំព័រដើម yummers",
         navMain: "ការរុករកមេ",
         navHow: "របៀបប្រើ",
-        navStatus: "ចូលរួមសាកល្បងលើ iPhone",
+        navStatus: "ទាញយកកម្មវិធី",
         heroTitle: "វាយតម្លៃ! <br> បង្កើតតារាង!<br><em>និងចែកគ្នា!</em>",
         heroIntro: "yummers ជាសៀវភៅកត់ត្រាអាហារសម្រាប់អ្នកនៅកម្ពុជា ដែលអាចចែករំលែកជាមួយមិត្តភក្តិ វាយតម្លៃកន្លែងដែលអ្នកបានញ៉ាំ កត់ចំណាំកន្លែងដែលចង់ទៅលើកក្រោយ ហើយមើលថាមិត្តភក្តិកំពុងតែចូលចិត្តអ្វី!",
-        heroButton: "ចូលរួមសាកល្បងលើ iPhone",
+        storeAlt: "ទាញយកពី App Store",
         heroPeek: "ចូលមើលបន្តិចមក",
         exploreAlt: "ផែនទីភ្នំពេញ ដែលបង្ហាញកន្លែងញ៉ាំជាក្រុមៗ និងបញ្ជីកន្លែងដែលនៅលើផែនទី",
         foodCaption: "របស់ឆ្ងាញ់ៗ នៅមិនឆ្ងាយទេ",
-        videoTitle: "មើលវា<em>ដំណើរការ</em>",
-        videoPlay: "ចាក់វីដេអូណែនាំ yummers",
-        videoCaption: "វីដេអូណែនាំ yummers · វិច្ឆិកា ២០២៦",
-        previewCaption: "មើលកម្មវិធីសាកល្បង · វិច្ឆិកា · ២០២៦",
+        previewCaption: "មើលកម្មវិធី",
         tickerLabel: "វាយតម្លៃទីតាំង, បង្កើតបញ្ជី, ចែករំលែកជាមួយមិត្ត, កម្ពុជាក្នុងដៃអ្នក",
         tickerRate: "វាយតម្លៃទីតាំង",
         tickerLists: "បង្កើតបញ្ជី",
@@ -96,7 +93,7 @@
         footerLang: "English",
         footExplore: "រុករក", // DRAFT (#129)
         footLegal: "ច្បាប់", // DRAFT (#129)
-        footBeta: "ចូលរួមសាកល្បង", // DRAFT (#129)
+        footGet: "ទាញយកកម្មវិធី", // DRAFT (#129)
         footTag: "វាយតម្លៃកន្លែងដែលអ្នកបានញ៉ាំ រក្សាបញ្ជី និងចែករំលែកជាមួយមិត្តភក្តិ។", // DRAFT (#129)
         footMade: "ធ្វើនៅភ្នំពេញ", // DRAFT (#129)
         privacy: "ឯកជនភាព",
@@ -115,17 +112,14 @@
         brandHome: "Accueil yummers",
         navMain: "Navigation principale",
         navHow: "Comment ça marche",
-        navStatus: "Rejoindre la bêta iPhone",
+        navStatus: "Télécharger l’appli",
         heroTitle: "Goûtez. Notez.<br><em>Partagez.</em>",
         heroIntro: "yummers, c’est votre carnet d’adresses gourmand au Cambodge, à partager entre amis. Notez les restos que vous avez testés, gardez sous le coude ceux qui vous font envie et découvrez les coups de cœur de vos amis.",
-        heroButton: "Rejoindre la bêta iPhone",
+        storeAlt: "Télécharger dans l’App Store",
         heroPeek: "Jetez un œil",
         exploreAlt: "Carte de Phnom Penh avec des groupes d’adresses, et la liste des adresses visibles en dessous",
         foodCaption: "Un bon plat vous attend au coin de la rue.",
-        videoTitle: "Voyez-la en <em>action.</em>",
-        videoPlay: "Lire la vidéo de lancement de yummers",
-        videoCaption: "La vidéo de lancement de yummers · novembre 2026",
-        previewCaption: "Aperçu de l’app · novembre 2026",
+        previewCaption: "Aperçu de l’app",
         tickerLabel: "Notez vos restos, Créez vos listes, Partagez avec vos amis, Le Cambodge dans l’assiette",
         tickerRate: "Notez vos restos",
         tickerLists: "Créez vos listes",
@@ -199,7 +193,7 @@
         footerLang: "English",
         footExplore: "Explorer", // DRAFT (#129)
         footLegal: "Mentions légales", // DRAFT (#129)
-        footBeta: "Rejoindre la bêta", // DRAFT (#129)
+        footGet: "Télécharger l’appli", // DRAFT (#129)
         footTag: "Notez les endroits où vous avez mangé, gardez des listes, partagez-les avec vos amis.", // DRAFT (#129)
         footMade: "Fait à Phnom Penh", // DRAFT (#129)
         privacy: "Confidentialité",

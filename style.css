@@ -72,7 +72,7 @@ a:focus-visible {
     outline-offset: 6px
 }
 
-/* Sections that site.js moves focus to after a jump (Join the iPhone beta,
+/* Sections that site.js moves focus to after a jump (Get the app,
    Back to the top) aren't controls, so they get no focus ring. */
 [tabindex="-1"]:focus {
     outline: none
@@ -229,8 +229,11 @@ em {
     margin-top: 0
 }
 
+/* Apple's own badge (homepage, /get), unaltered as Apple requires; white in dark mode. */
+.store-badge, .store-badge img { display: block }
+
 /* The second choice beside the main button (Android next to iPhone): same shape, outlined.
-   `a.` outranks .legal .button, which makes /beta's buttons cream. */
+   `a.` outranks .legal .button, which makes /get's buttons cream. */
 a.button.button-outline {
     background: transparent;
     color: var(--ink);
@@ -1528,8 +1531,8 @@ html:lang(km) .onboarding h2 {
     .menu-extras { justify-content: flex-start }
 }
 
-/* A 390pt header holds the name, the beta pill and the button only if each gives a little. */
-/* With the beta button, the dark-mode switch and the menu button, a phone header only has room for the raccoon. */
+/* A 390pt header holds the name, the Get the app pill and the button only if each gives a little. */
+/* With that button, the dark-mode switch and the menu button, a phone header only has room for the raccoon. */
 @media (max-width: 540px) {
     .header .brand-name { display: none }
 }
@@ -1552,7 +1555,7 @@ html:lang(km) .onboarding h2 {
 @media (max-width: 380px) {
     .header .brand { font-size: 19px }
     .brand-image { width: 38px; height: 21px; margin-right: 6px }
-    .header nav { gap: 6px } /* French "Rejoindre la bêta iPhone" was 1px too wide at 320 */
+    .header nav { gap: 6px }
     .header nav .nav-status { padding: 8px 10px; font-size: 11px }
     .burger { width: 38px; height: 38px }
     .burger i { left: 10px; right: 10px }
@@ -1721,36 +1724,17 @@ html:lang(km) .onboarding h2 {
     .steps .shots figure { scroll-snap-align: start }
 }
 
-/* Launch video: a poster with a play button; the player loads only on click */
-.launch-video { margin-top: 96px; text-align: center }
-.launch-video h2 { font-size: clamp(40px, 4.5vw, 64px) }
-.launch-video figure { margin-top: 36px }
-.video-play, .launch-video .player { position: relative; display: block; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--panel); padding: 0; cursor: pointer; box-shadow: 0 24px 60px -30px rgba(44,36,32,.45) }
-.video-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1) }
-.play-dot { position: absolute; right: 4%; bottom: 6%; width: 96px; height: 96px; border-radius: 50%; background: var(--orange); box-shadow: 0 12px 30px -8px rgba(184,64,30,.6); transition: transform .3s cubic-bezier(.3,1.6,.5,1) }
-.play-dot::before { content: ""; position: absolute; left: 38px; top: 30px; border-style: solid; border-width: 18px 0 18px 28px; border-color: transparent transparent transparent var(--cream) }
-.play-dot::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid var(--orange); opacity: .5; animation: play-ring 2.4s ease-out infinite }
-@keyframes play-ring { from { transform: scale(.85); opacity: .6 } to { transform: scale(1.35); opacity: 0 } }
-.video-play:hover img, .video-play:focus-visible img { transform: scale(1.03) }
-.video-play:hover .play-dot, .video-play:focus-visible .play-dot { transform: scale(1.1) }
-.launch-video .player { cursor: auto; animation: player-in .4s ease-out }
-.launch-video .player video, .launch-video .player iframe { width: 100%; height: 100%; border: 0; display: block; background: #000 }
-@keyframes player-in { from { opacity: 0; transform: scale(.98) } }
-.launch-video figcaption { margin-top: 16px; color: var(--muted); font-size: 15px }
-@media (max-width: 680px) { .launch-video { margin-top: 64px } .video-play, .launch-video .player { border-radius: 18px } .play-dot { width: 72px; height: 72px } .play-dot::before { left: 29px; top: 22px; border-width: 14px 0 14px 21px } }
-@media (prefers-reduced-motion: reduce) { .play-dot::after, .launch-video .player { animation: none } .video-play img, .play-dot { transition: none } }
-/* The beta page's Join button sits in a .legal page, whose links are underlined accent text. */
+/* /get's button sits in a .legal page, whose links are underlined accent text. */
 .legal .button {
     color: var(--cream);
     text-decoration: none
 }
 
-/* The beta page's launch video (16:9, captions burned in) and the age line under the Join button. */
-.beta-age { margin-top: 14px; color: var(--muted); font-size: 15px }
+/* /get: the line under the App Store badge. */
+.get-note { margin-top: 14px; color: var(--muted); font-size: 15px }
 /* Android and computer tops (site.js shows them): the form sits left like the rest of the page; the QR keeps a light square so it scans in dark mode. */
 #join-android .signup { margin: 20px 0 }
-.beta-qr:not([hidden]) { display: flex; margin-top: 24px; gap: 28px; align-items: center; flex-wrap: wrap }
-.beta-qr img { background: #fff; border-radius: 12px; border: 1px solid var(--line) }
-.beta-qr div { flex: 1 1 240px }
-.beta-qr h2 { margin-top: 0 }
-.beta-video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin-top: 32px; border-radius: 18px; background: #000 }
+.get-qr:not([hidden]) { display: flex; margin-top: 24px; gap: 28px; align-items: center; flex-wrap: wrap }
+.get-qr img { background: #fff; border-radius: 12px; border: 1px solid var(--line) }
+.get-qr div { flex: 1 1 240px }
+.get-qr h2 { margin-top: 0 }

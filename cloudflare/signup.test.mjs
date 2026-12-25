@@ -5,7 +5,7 @@ import worker from "./worker.js";
 
 const kv = new Map();
 const env = {
-    TURNSTILE_SECRET: "x", RESEND_API_KEY: "x", SEGMENT_ID: "seg", MELBOURNE_SEGMENT_ID: "melb", ANDROID_SEGMENT_ID: "andr",
+    TURNSTILE_SECRET: "x", RESEND_API_KEY: "x", MELBOURNE_SEGMENT_ID: "melb", ANDROID_SEGMENT_ID: "andr",
     SIGNUPS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v), delete: async (k) => kv.delete(k) },
 };
 const emails = [], contacts = new Map(), deleted = [], props = new Map(), segments = new Map(), legacy = new Set();
@@ -129,7 +129,7 @@ assert.equal(emails.length, 3);
 
 hostname = "yummersapp.com";
 
-// Other kinds are refused before any email: the iPhone beta and Melbourne forms are gone.
+// Other kinds are refused before any email: the old forms are gone.
 const before = emails.length;
 for (const list of ["", "melbourne", "beta"])
     assert.equal((await call("POST", "/api/signup", signupForm("x@example.com", { list }))).status, 400);
@@ -150,7 +150,7 @@ assert.deepEqual(segments.get("de@example.com"), ["andr"]);
 assert.equal(emails.at(-1).subject, "You're on the yummers Android list");
 assert.match(emails.at(-1).text, /Android is next/);
 
-// An unset ANDROID_SEGMENT_ID fails (502) and never drops the person into the beta segment.
+// An unset ANDROID_SEGMENT_ID fails (502) and joins nobody to a list.
 const savedAndroid = env.ANDROID_SEGMENT_ID;
 delete env.ANDROID_SEGMENT_ID;
 assert.equal((await call("POST", "/api/signup", signupForm("noseg@example.com"))).status, 204);
@@ -197,20 +197,9 @@ assert.equal(props.get("sophea@example.com").invite_code.value, kept);
 assert.equal(props.get("sophea@example.com").suburb.value, "Clayton");
 assert.equal(emails.length, sent + 1);
 
-// A plain-email token (the beta list, before the Melbourne list) still joins the beta segment with no
-// properties; an existing contact joining it is not emailed.
-const mailedBeta = emails.length;
-assert.match(await (await call("POST", pend(5, "old@example.com"))).text(), /You're on the list!/);
-await Promise.all(waits);
-assert.deepEqual(segments.get("old@example.com"), ["seg"]);
-assert.deepEqual(props.get("old@example.com"), {});
-assert.equal(emails.length, mailedBeta + 1);
-await call("POST", pend(6, "m2@example.com"));
-await Promise.all(waits);
-assert.equal(emails.length, mailedBeta + 1);
-console.log("ok  old links: Melbourne and beta tokens still confirm, invite link, existing contact, plain-email tokens");
+console.log("ok  old links: Melbourne tokens still confirm, invite link, existing contact");
 
-// The one-tap join (#201): a contact already on the beta list joins Melbourne from their id alone.
+// The one-tap join (#201): an existing contact joins Melbourne from their id alone.
 contacts.set("tap@example.com", crypto.randomUUID()); props.set("tap@example.com", {}); segments.set("tap@example.com", ["seg"]);
 const tapId = contacts.get("tap@example.com"), tapPath = `/api/join-melbourne?id=${tapId}`;
 const tapBefore = emails.length;
