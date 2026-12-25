@@ -32,92 +32,47 @@ function markdown(body, status) {
 const CONTACT = "hello@yummersapp.com";
 const CONFIRM = {
     en: {
-        subject: "Thanks for joining the yummers beta",
-        note: [
-            "Hi,",
-            "Thanks for signing up for the yummers beta. I'm Sovithyea, one of a team of seven building yummers for Cambodia: an app to rate the places you've eaten, keep lists of where to go next, and see where your friends are eating.",
-            "We're testing it with a small group on iPhone first. The beta opens in November, and we'll email you an invite as soon as there's a spot for you.",
-            "If there's a place you think everyone should try, hit reply and tell me. I read every email.",
-        ],
         regards: "Warm regards,",
         role: "Founder & Lead Engineer, yummers",
         offList: "Didn't sign up, or changed your mind? {unsubscribe}",
         unsubscribe: "Take me off the list",
-        leaveTitle: "Leave the beta list?",
+        leaveTitle: "Leave the yummers list?",
         leaveText: "We'll delete your email address and won't write to you again.",
         leftTitle: "You're off the list.",
         leftText: "Your email address is deleted. Changed your mind? You can sign up again on yummersapp.com.",
-        verifySubject: "Confirm your email for the yummers beta",
-        verifyNote: [
-            "Hi,",
-            "Thanks for signing up for the yummers beta. Press the link below to confirm it's your email, and you're on the list.",
-        ],
         verifyButton: "Confirm my email",
         verifyIgnore: "Didn't sign up? Just ignore this email and we won't add you to the list.",
-        joinTitle: "Join the yummers beta list?",
         joinText: "Press the button to confirm your email.",
-        joinedTitle: "You're on the list!",
-        joinedText: "We've sent you a short welcome note, and we'll write again when your invite is ready.",
         expiredTitle: "This link has expired.",
         expiredText: "Sign up again on yummersapp.com and we'll send you a new one.",
     },
     km: {
-        subject: "អរគុណដែលបានចូលរួមសាកល្បង yummers",
-        note: [
-            "សួស្តី,",
-            "អរគុណដែលបានចុះឈ្មោះសាកល្បង yummers។ ខ្ញុំឈ្មោះ Sovithyea ជាសមាជិកម្នាក់ក្នុងក្រុមប្រាំពីរនាក់ ដែលកំពុងបង្កើត yummers សម្រាប់ប្រទេសកម្ពុជា៖ កម្មវិធីសម្រាប់វាយតម្លៃកន្លែងដែលអ្នកបានញ៉ាំ កត់ចំណាំកន្លែងដែលចង់ទៅលើកក្រោយ និងមើលថាមិត្តភក្តិរបស់អ្នកកំពុងញ៉ាំនៅឯណា។",
-            "យើងកំពុងសាកល្បងវាជាមួយក្រុមតូចមួយលើ iPhone សិន។ កម្មវិធីសាកល្បងនឹងបើកនៅខែវិច្ឆិកា ហើយយើងនឹងផ្ញើអ៊ីមែលអញ្ជើញទៅអ្នក ភ្លាមៗនៅពេលមានកន្លែងសម្រាប់អ្នក។",
-            "បើមានកន្លែងណាដែលអ្នកគិតថាគ្រប់គ្នាគួរតែសាកល្បង សូមឆ្លើយតបមកប្រាប់ខ្ញុំ។ ខ្ញុំអានរាល់អ៊ីមែល។",
-        ],
         regards: "ដោយក្តីរាប់អាន,",
         role: "ស្ថាបនិក និងប្រធានវិស្វករ yummers",
         offList: "មិនបានចុះឈ្មោះ ឬប្ដូរចិត្ត? {unsubscribe}",
         unsubscribe: "ដកឈ្មោះខ្ញុំចេញពីបញ្ជី",
-        leaveTitle: "ចាកចេញពីបញ្ជីសាកល្បង?",
+        leaveTitle: "ចាកចេញពីបញ្ជី yummers?",
         leaveText: "យើងនឹងលុបអាសយដ្ឋានអ៊ីមែលរបស់អ្នក ហើយនឹងមិនផ្ញើអ៊ីមែលទៅអ្នកទៀតទេ។",
         leftTitle: "អ្នកបានចាកចេញពីបញ្ជីហើយ។",
         leftText: "អាសយដ្ឋានអ៊ីមែលរបស់អ្នកត្រូវបានលុបហើយ។ ប្ដូរចិត្តវិញ? អ្នកអាចចុះឈ្មោះម្ដងទៀតនៅ yummersapp.com។",
-        verifySubject: "បញ្ជាក់អ៊ីមែលរបស់អ្នក សម្រាប់ការសាកល្បង yummers",
-        verifyNote: [
-            "សួស្តី,",
-            "អរគុណដែលបានចុះឈ្មោះសាកល្បង yummers។ សូមចុចតំណខាងក្រោម ដើម្បីបញ្ជាក់ថាជាអ៊ីមែលរបស់អ្នក ហើយអ្នកនឹងមានឈ្មោះក្នុងបញ្ជី។",
-        ],
         verifyButton: "បញ្ជាក់អ៊ីមែលរបស់ខ្ញុំ",
         verifyIgnore: "មិនបានចុះឈ្មោះទេ? គ្រាន់តែមិនអើពើនឹងអ៊ីមែលនេះ យើងនឹងមិនដាក់ឈ្មោះអ្នកក្នុងបញ្ជីទេ។",
-        joinTitle: "ចូលក្នុងបញ្ជីសាកល្បង yummers?",
         joinText: "ចុចប៊ូតុងខាងក្រោម ដើម្បីបញ្ជាក់អ៊ីមែលរបស់អ្នក។",
-        joinedTitle: "អ្នកមានឈ្មោះក្នុងបញ្ជីហើយ!",
-        joinedText: "យើងបានផ្ញើសារស្វាគមន៍ខ្លីមួយទៅអ្នកហើយ។ យើងនឹងផ្ញើអ៊ីមែលម្ដងទៀត នៅពេលការអញ្ជើញរបស់អ្នករួចរាល់។",
         expiredTitle: "តំណនេះផុតកំណត់ហើយ។",
         expiredText: "សូមចុះឈ្មោះម្ដងទៀតនៅ yummersapp.com ហើយយើងនឹងផ្ញើតំណថ្មីទៅអ្នក។",
     },
     fr: {
-        subject: "Merci d'avoir rejoint la bêta yummers",
-        note: [
-            "Bonjour,",
-            "Merci de vous être inscrit à la bêta de yummers. Je m'appelle Sovithyea et je fais partie de l'équipe de sept personnes qui construit yummers pour le Cambodge : une appli pour noter les endroits où vous avez mangé, garder des listes de vos prochaines adresses et voir où mangent vos amis.",
-            "Nous la testons d'abord sur iPhone avec un petit groupe. La bêta ouvre en novembre, et nous vous enverrons une invitation dès qu'il y aura une place pour vous.",
-            "S'il y a un endroit que tout le monde devrait essayer selon vous, répondez à cet e-mail pour me le dire. Je lis tous les e-mails.",
-        ],
         regards: "Bien chaleureusement,",
         role: "Fondateur et ingénieur principal, yummers",
         offList: "Vous ne vous êtes pas inscrit, ou vous avez changé d'avis ? {unsubscribe}",
         unsubscribe: "Me retirer de la liste",
-        leaveTitle: "Quitter la liste de la bêta ?",
+        leaveTitle: "Quitter la liste yummers ?",
         leaveText: "Nous supprimerons votre adresse e-mail et ne vous écrirons plus.",
         leftTitle: "C'est fait, vous n'êtes plus sur la liste.",
         leftText: "Votre adresse e-mail est supprimée. Vous avez changé d'avis ? Vous pouvez vous réinscrire sur yummersapp.com.",
-        verifySubject: "Confirmez votre e-mail pour la bêta yummers",
-        verifyNote: [
-            "Bonjour,",
-            "Merci de vous être inscrit à la bêta de yummers. Appuyez sur le lien ci-dessous pour confirmer votre adresse e-mail, et vous serez sur la liste.",
-        ],
         verifyButton: "Confirmer mon e-mail",
         verifyIgnore: "Vous ne vous êtes pas inscrit ? Ignorez simplement cet e-mail : nous ne vous ajouterons pas à la liste.",
-        joinTitle: "Rejoindre la liste de la bêta yummers ?",
         joinText: "Appuyez sur le bouton pour confirmer votre e-mail.",
-        joinedTitle: "C'est noté, vous êtes sur la liste !",
-        joinedText: "Nous vous avons envoyé un petit mot de bienvenue. Nous vous écrirons dès que votre invitation sera prête.",
         expiredTitle: "Ce lien a expiré.",
         expiredText: "Inscrivez-vous à nouveau sur yummersapp.com et nous vous enverrons un nouveau lien.",
     },
@@ -125,8 +80,7 @@ const CONFIRM = {
 
 // The Melbourne list (yummers#786, closed 14 Nov: Melbourne opens on iPhone): English only, and its
 // own segment. Its form is gone, but confirm links and one-tap links already emailed still work. Its
-// strings replace the beta's where they differ; the rest (leave*, left*, expired*, verifyButton,
-// regards, role) are shared.
+// strings sit on top of CONFIRM's shared ones.
 const MELBOURNE = {
     subject: "You're on the yummers Melbourne list",
     note: [
@@ -147,7 +101,7 @@ const MELBOURNE = {
     oneTapButton: "Join",
 };
 
-// The Android waitlist (14 Nov): its own segment, and the beta's strings with these laid over them,
+// The Android waitlist (14 Nov): its own segment, and CONFIRM's strings with these laid over them,
 // in the language the page was showing.
 const ANDROID = {
     en: {
@@ -274,7 +228,7 @@ function language(lang) {
 }
 
 // The strings for a list: English with Melbourne's laid over it, the language's with Android's
-// laid over it, else (the beta, for links sent before 14 Nov) the language's own.
+// laid over it, else the language's own.
 function listStrings(list, lang) {
     if (list === "melbourne") return { t: { ...CONFIRM.en, ...MELBOURNE }, lang: "en" };
     const s = language(lang);
@@ -290,7 +244,7 @@ async function signup(request, env) {
     if (email.length > 254 || !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) {
         return new Response(null, { status: 400 });
     }
-    // The iPhone beta and Melbourne forms are gone: a stale cached page posting one gets a 400.
+    // The old forms are gone: a stale cached page posting one gets a 400.
     if (form.get("list") !== "android") return new Response(null, { status: 400 });
 
     const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -339,8 +293,7 @@ async function confirm(request, env, ctx, url) {
     const token = url.searchParams.get("token") || "";
     const raw = UUID.test(token) && await env.SIGNUPS.get(`confirm:${token}`);
     if (!raw) return page(lang, t.expiredTitle, t.expiredText);
-    // Sign-ups pending from before the Melbourne list are plain email strings (the beta list).
-    const pending = raw.startsWith("{") ? JSON.parse(raw) : { email: raw };
+    const pending = JSON.parse(raw);
     const m = pending.list === "melbourne";
     const s = listStrings(pending.list, url.searchParams.get("lang"));
     if (request.method !== "POST") return page(s.lang, s.t.joinTitle, s.t.joinText, s.t.verifyButton);
@@ -367,8 +320,8 @@ async function joinMelbourne(request, env, ctx, url) {
     return page(lang, t.joinedTitle, t.joinedText, null, inviteBlock(t, code));
 }
 
-// Saves a confirmed email as a Resend contact in the Android segment (or, for links sent before
-// 14 Nov, the beta one, or the Melbourne one with its suburb, invite code and inviter as properties),
+// Saves a confirmed email as a Resend contact in the Android segment (or, for old
+// Melbourne links, that one with its suburb, invite code and inviter as properties),
 // and sends a new contact the welcome note. Answers true, or for Melbourne the
 // contact's invite code, or false when Resend refused.
 async function join(env, ctx, { email, list, suburb, ref }, t, lang) {
@@ -384,8 +337,7 @@ async function join(env, ctx, { email, list, suburb, ref }, t, lang) {
     // An existing contact keeps the code (and inviter) it already has.
     const had = m && old?.properties?.invite_code?.value;
     const code = m && (had || newCode());
-    // An Android link with ANDROID_SEGMENT_ID unset must fail (502), never fall back to the beta segment.
-    const segment = list ? { melbourne: env.MELBOURNE_SEGMENT_ID, android: env.ANDROID_SEGMENT_ID }[list] : env.SEGMENT_ID;
+    const segment = { melbourne: env.MELBOURNE_SEGMENT_ID, android: env.ANDROID_SEGMENT_ID }[list];
     const properties = m && { suburb, ...(!had && { invite_code: code, ...(ref && { invited_by: ref }) }) };
     let res;
     if (exists) {

@@ -78,8 +78,16 @@
     });
 })();
 
-// /beta: the top is the iPhone version in the HTML. Android phones get the Android waitlist form, and
-// computers (not Android, not iPhone or iPad) get the TestFlight QR code. The links swap the version.
+// The App Store badges link to Cambodia's store; visitors on Australian time get Australia's. A link with
+// no country opens the US store, where yummers isn't.
+if (/^Australia\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+    document.querySelectorAll(".store-badge").forEach(function (link) {
+        link.href = "https://apps.apple.com/au/app/yummers-restaurant-lists/id6818566035";
+    });
+}
+
+// /get: the top is the iPhone version in the HTML. Android phones get the Android waitlist form, and
+// computers (not Android, not iPhone or iPad) get a QR code for this page. The links swap the version.
 (function () {
     var ios = document.getElementById("join-ios");
     if (!ios) return;
@@ -160,17 +168,3 @@
         layout();
     }
 })();
-
-// Launch video: swap the poster for the player on click, so nothing loads until asked
-document.querySelectorAll(".video-play").forEach(function (b) {
-    b.addEventListener("click", function () {
-        var box = document.createElement("div");
-        box.className = "player";
-        var v = document.createElement("video");
-        v.src = b.dataset.video; v.controls = true; v.autoplay = true; v.playsInline = true;
-        v.setAttribute("aria-label", b.getAttribute("aria-label")); // already in the chosen language
-        box.appendChild(v);
-        b.replaceWith(box);
-        v.focus();
-    });
-});
